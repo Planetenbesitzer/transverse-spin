@@ -433,117 +433,468 @@ and
 
 \subsection{LO QCD result}
 
+Insert \eqref{eq:sidis-hard-scattering} into
+\eqref{eq:sidis-unpolarized-invariant-convolution}. Suppress the common scale $\mu$.
+\begin{align}
+ I &\equiv \frac{\dd\sigma^{UU}}{\dd\Pi(\ell')\,\dd\Pi(\hat P_h)\,\dd M_h}\notag\\
+ &=\frac{1}{2s}\sum_{a,b}\int_0^1\frac{\dd x}{x}\int_0^1\frac{\dd\xi}{\xi^2}
+ f_1^a(x) D_1^b(\xi,M_h)
+ \sum_X\int\dd\Pi_X\,(2\pi)^4\delta^{(4)}(q+xP-\hat P_h/\xi-P_X)\notag\\
+ &\qquad\times\overline{|M(e^-(\ell)+a(xP)\to e^-(\ell')+b(\hat P_h/\xi)+X)|^2}.
+\end{align}
+At Born level only the empty extra hard state contributes:
+\[
+ X=\varnothing,\qquad P_X=0,\qquad
+ \left.\sum_X\int\dd\Pi_X\right|_{\rm Born}=\int\dd\Pi_{\varnothing}=1 .
+\]
+The photon vertex gives $\delta_{ba}$. Write $C_a=\overline{|M(e^-a\to e^-a)|^2}$. Then
+\begin{align}
+ I_{\rm LO}
+ &=\frac{(2\pi)^4}{2s}\sum_{a,b}\int_0^1\frac{\dd x}{x}\int_0^1\frac{\dd\xi}{\xi^2}
+ f_1^a(x)D_1^b(\xi,M_h)\,\delta_{ba} C_a\,\delta^{(4)}(q+xP-\hat P_h/\xi)\notag\\
+ &=\frac{(2\pi)^4}{2s}\sum_{a=q,\bar q}\int_0^1\frac{\dd x}{x}\int_0^1\frac{\dd\xi}{\xi^2}
+ f_1^a(x)D_1^a(\xi,M_h)\,C_a\,\delta^{(4)}(K),\qquad K=q+xP-\hat P_h/\xi .
+\end{align}
+
+Take $P^2=0$ and use $P,v$ as the longitudinal basis:
+\begin{align}
+ v&=q+x_BP,\qquad
+ v^2=-Q^2+2x_BP\cdot q+x_B^2P^2=0,\qquad P\cdot v=\frac{Q^2}{2x_B},\notag\\
+ \hat P_h&=z_h v+\hat\beta_h P+P_{hT},\qquad P_{hT}\cdot P=P_{hT}\cdot v=0,\notag\\
+ \hat P_h^2&=2z_h\hat\beta_h P\cdot v-\bm P_{hT}^{\,2}=0
+ \quad\Longrightarrow\quad \hat\beta_h=\frac{x_B\bm P_{hT}^{\,2}}{z_h Q^2},\notag\\
+ K&=v+(x-x_B)P-\frac{z_hv+\hat\beta_h P+P_{hT}}{\xi}\notag\\
+ &=\underbrace{(1-z_h/\xi)}_{A}v+
+ \underbrace{(x-x_B-\hat\beta_h/\xi)}_{B}P-P_{hT}/\xi .
+\end{align}
+Choose $\hat{\bm z}$ along the proton momentum. In this frame
+\begin{align}
+ P^\mu&=(P^0,\,P^0\hat{\bm z}),\qquad
+ v^\mu=(v^0,\,-v^0\hat{\bm z}),\qquad
+ P_{hT}^\mu=(0,\,\bm P_{hT}),\qquad
+ \hat{\bm z}\cdot\bm P_{hT}=0 .\notag\\
+ K^0&=Av^0+BP^0,\notag\\
+ \bm K&=A\bm v+B\bm P-\frac{\bm P_{hT}}{\xi}
+       =(-Av^0+BP^0)\hat{\bm z}-\frac{\bm P_{hT}}{\xi}.
+\end{align}
+Project the spatial vector onto the longitudinal axis and the transverse plane:
+\begin{align}
+ K^3&=\hat{\bm z}\cdot\bm K=-Av^0+BP^0,\qquad
+ \bm K_T=\bm K-K^3\hat{\bm z}=-\frac{\bm P_{hT}}{\xi},\notag\\
+ \begin{pmatrix}K^0\\ K^3\end{pmatrix}
+ &=\begin{pmatrix}v^0&P^0\\-v^0&P^0\end{pmatrix}
+   \begin{pmatrix}A\\B\end{pmatrix},\notag\\
+ \left|\frac{\partial(K^0,K^3)}{\partial(A,B)}\right|
+ &=\left|\det\begin{pmatrix}v^0&P^0\\-v^0&P^0\end{pmatrix}\right|
+ =2v^0P^0=P\cdot v=\frac{Q^2}{2x_B}.
+\end{align}
+At Born level, momentum conservation requires $K=0$. Dot with $P$ and use
+$P^2=0$ and $P\cdot\hat P_h=z_h P\cdot q$:
+\begin{align*}
+ 0=P\cdot K
+ &=P\cdot q+xP^2-\frac{P\cdot\hat P_h}{\xi}
+ =(P\cdot q)\left(1-\frac{z_h}{\xi}\right).
+\end{align*}
+Since $P\cdot q>0$, the only root for $0<z_h,\xi<1$ is $\xi=z_h$.
+For $g(\xi)=1-z_h/\xi$, the delta-function weight at this root is
+\[
+ g'(\xi)=\frac{z_h}{\xi^2},\qquad g'(z_h)=\frac{1}{z_h},\qquad
+ \delta(1-z_h/\xi)=\frac{\delta(\xi-z_h)}{|g'(z_h)|}
+ =z_h\,\delta(\xi-z_h).
+\]
+The transverse constraints set $\bm P_{hT}=0$ and hence $\hat\beta_h=0$:
+\begin{align}
+ \delta^{(4)}(K)
+ &=\frac{2x_B}{Q^2}
+ \delta(1-z_h/\xi)\,\delta(x-x_B-\hat\beta_h/\xi)
+ \,\delta^{(2)}(-\bm P_{hT}/\xi)\notag\\
+ &=\frac{2x_B}{Q^2}\,[z_h\delta(\xi-z_h)]\,\delta(x-x_B)
+ \,[\xi^2\delta(P_x)\delta(P_y)]\notag\\
+ &=\frac{2x_Bz_h^3}{Q^2}\,
+ \delta(\xi-z_h)\delta(x-x_B)\delta^{(2)}(\bm P_{hT}).
+\end{align}
+
+Using \eqref{eq:sidis-reduced-phase-space} gives
+\begin{align}
+ \frac{\dd\sigma^{UU}_{\rm LO}}{\dd x_B\,\dd y\,\dd z_h\,\dd M_h}
+ &=\frac{ys}{256\pi^4 z_h}\frac{(2\pi)^4}{2s}
+ \frac{2x_Bz_h^3}{Q^2}\sum_a
+ \int_0^1\frac{\dd x}{x} f_1^a(x)\delta(x-x_B)\notag\\
+ &\quad\times\int_0^1\frac{\dd\xi}{\xi^2}D_1^a(\xi,M_h)\delta(\xi-z_h)
+ \int_0^\infty\dd\bm P_{hT}^{\,2}\int_0^{2\pi}\frac{\dd\phi}{2\pi}
+ \delta^{(2)}(\bm P_{hT})\, C_a\notag\\
+ &=\frac{yx_B z_h^2}{16 Q^2}\sum_a
+ \frac{f_1^a(x_B)}{x_B}\frac{D_1^a(z_h,M_h)}{z_h^2}
+ \frac{1}{\pi}\,C_a
+ =\frac{y}{16\pi Q^2}\sum_a f_1^a(x_B)D_1^a(z_h,M_h)C_a .
+\end{align}
+Write $P_x=|\bm P_{hT}|\cos\phi$ and $P_y=|\bm P_{hT}|\sin\phi$. Then
+\begin{align*}
+ \dd^2\bm P_{hT}
+ &=\dd P_x\,\dd P_y
+ =\left|\det\begin{pmatrix}
+ \cos\phi & -|\bm P_{hT}|\sin\phi\\
+ \sin\phi & |\bm P_{hT}|\cos\phi
+ \end{pmatrix}\right|\dd|\bm P_{hT}|\,\dd\phi\\
+ &=|\bm P_{hT}|(\cos^2\phi+\sin^2\phi)\,\dd|\bm P_{hT}|\,\dd\phi
+ =\tfrac12\,\dd(\bm P_{hT}^{\,2})\,\dd\phi .
+\end{align*}
+Thus the normalized angular measure gives
+\begin{align*}
+ \dd(\bm P_{hT}^{\,2})\,\frac{\dd\phi}{2\pi}
+ &=\frac{2\,\dd^2\bm P_{hT}}{2\pi}=\frac{\dd^2\bm P_{hT}}{\pi},\\
+ \int_0^\infty\dd(\bm P_{hT}^{\,2})\int_0^{2\pi}\frac{\dd\phi}{2\pi}
+ \delta^{(2)}(\bm P_{hT})
+ &=\frac1\pi\int_{\mathbb R^2}\dd P_x\,\dd P_y\,\delta(P_x)\delta(P_y)
+ =\frac1\pi .
+\end{align*}
+
+On the Born support the hard process is $e^-(\ell)+a(x_BP)\to e^-(\ell')+a(\hat P_h/z_h)$.
+\begin{align}
+ \hat s&=(\ell+x_BP)^2=2x_B\ell\cdot P=x_Bs,\qquad Q^2=x_Bys=y\hat s,\notag\\
+ \hat t&=(\ell-\ell')^2=-Q^2=-y\hat s,\qquad
+ \hat u=(\ell-\hat P_h/z_h)^2=-\hat s-\hat t=-\hat s(1-y),\notag\\
+ C_a&=2e^4e_a^2\frac{\hat s^2+\hat u^2}{\hat t^2}
+ =2e^4e_a^2\frac{\hat s^2[1+(1-y)^2]}{y^2\hat s^2}
+ =2e^4e_a^2\frac{1+(1-y)^2}{y^2}.
+\end{align}
+With $e^2=4\pi\alpha$ this yields
+\begin{align}
+ \frac{\dd\sigma^{UU}_{\rm LO}}{\dd x_B\,\dd y\,\dd z_h\,\dd M_h}
+ &=\frac{y}{16\pi Q^2}\,\frac{2(4\pi\alpha)^2[1+(1-y)^2]}{y^2}
+ \sum_a e_a^2 f_1^a D_1^a\notag\\
+ &=\boxed{\frac{2\pi\alpha^2}{Q^2 y}[1+(1-y)^2]
+ \sum_{a=q,\bar q}e_a^2 f_1^a(x_B;\mu)D_1^a(z_h,M_h;\mu)} .
+\end{align}
+
+
 \clearpage
 \section{Spin-dependent dihadron SIDIS}
 \label{sec:sidis-formulae}
 
 \subsection{Spin-resolved number densities}
 
+Define the spin axes for the electron, incoming parton and outgoing parton in the Breit frame.
+
+Longitudinal axes are along the momentum directions:
+\begin{equation}
+    \hat{\bm z}_e=\frac{\bm\ell}{|\bm\ell|},\qquad
+    \hat{\bm z}_a=\frac{\bm P}{|\bm P|},\qquad
+    \hat{\bm z}_b=\frac{\bm P_h}{|\bm P_h|}.
+\end{equation}
+
+Transverse axes are defined by the lepton plane:
 \begin{equation}
     \begin{aligned}
-        \hat{\bm z}_e&=\frac{\bm\ell}{|\bm\ell|},\qquad
-        \hat{\bm z}_a=\frac{\bm P}{|\bm P|},\qquad
-        \hat{\bm z}_b=\frac{\bm P_h}{|\bm P_h|},\\
         \hat{\bm y}_e&=\frac{\bm q\times\bm\ell}{|\bm q\times\bm\ell|},\qquad
-        \hat{\bm y}_j=\frac{\hat{\bm z}_j\times\bm\ell}
-                            {|\hat{\bm z}_j\times\bm\ell|},\quad j=a,b,\\
-        \hat{\bm x}_j&=\hat{\bm y}_j\times\hat{\bm z}_j,\qquad j=e,a,b
-        \qquad(\mathrm{Breit}).
+        \hat{\bm y}_a=\frac{\hat{\bm z}_a\times\bm\ell}
+                            {|\hat{\bm z}_a\times\bm\ell|},\quad
+        \hat{\bm y}_b=\frac{\hat{\bm z}_b\times\bm\ell}
+                            {|\hat{\bm z}_b\times\bm\ell|},\\
+        \hat{\bm x}_j&=\hat{\bm y}_j\times\hat{\bm z}_j,\qquad j=e,a,b.
     \end{aligned}
     \label{eq:sidis-spin-axes}
 \end{equation}
+
+Project the relative momentum $\bm R$ onto the plane transverse to the outgoing parton. 
+
 \begin{equation}
     \begin{aligned}
-        \bm R_T&=\bm R-(\bm R\cdot\hat{\bm z}_b)\hat{\bm z}_b,\\
-        \hat{\bm R}_T&=\hat{\bm x}_b\cos\phi_R+\hat{\bm y}_b\sin\phi_R,\qquad
-        \hat{\bm n}_R=\hat{\bm z}_b\times\hat{\bm R}_T.
+        \bm R_T&=\bm R-(\bm R\cdot\hat{\bm z}_b)\hat{\bm z}_b,\quad
+        \bm R_T \cdot \hat{\bm z}_b=0,\\
+        \hat{\bm R}_T&=\hat{\bm x}_b\cos\phi_R+\hat{\bm y}_b\sin\phi_R=\frac{\bm R_T}{|\bm R_T|}.
     \end{aligned}
     \label{eq:sidis-azimuths}
 \end{equation}
-\begin{equation}
-    \rho(\bm s)=\frac{\mathbf 1+\bm s\cdot\bm\sigma}{2},\qquad
-    \rho_e=\rho(\bm s_e),\qquad
-    \bm\sigma_T=(\sigma_x,\sigma_y),\qquad \abs{\bm s}\leq 1 .
-    \label{eq:sidis-spin-projector}
-\end{equation}
+The two hadrons system spin direction is normal to this projection.
 \begin{equation}
     \begin{aligned}
-        {\cal F}_a(x,S;\mu)
-        &=\frac{1}{2}\left[f_1^a(x;\mu)\,\mathbf 1
-            +S_Lg_1^a(x;\mu)\,\sigma_z
-            +h_1^a(x;\mu)\,\bm S_T\cdot\bm\sigma_T\right],\\
-        S_L&=\bm S_{\rm rest}\cdot\hat{\bm z}_a,\qquad
-        \bm S_T=(\bm S_{\rm rest}\cdot\hat{\bm x}_a,\,
-                  \bm S_{\rm rest}\cdot\hat{\bm y}_a),\\
-        \frac{\dd N_{a(\pm\hat{\bm u})/p(S)}}{\dd x}
-        &=\operatorname{Tr}\!\left[\rho(\pm\hat{\bm u}){\cal F}_a\right]
-        =\frac{f_1^a\pm S_Lg_1^a\,u_z\pm h_1^a\,\bm S_T\cdot\bm u_T}{2}.
+\hat n_R
+&= \hat z_b \times \hat R_T \\
+&= \hat z_b \times
+\left(\hat x_b\cos\phi_R+\hat y_b\sin\phi_R\right)\\
+&= (\hat z_b\times\hat x_b)\cos\phi_R
++(\hat z_b\times\hat y_b)\sin\phi_R\\
+&= -\hat x_b\sin\phi_R+\hat y_b\cos\phi_R.
+\end{aligned}
+    \label{eq:sidis-pair-normal}
+\end{equation}
+The spin density matrix is defined as
+\begin{equation}
+    \rho(\mathbf s)=\frac{1}{2} \left(I+\mathbf s\cdot\boldsymbol{\sigma}\right)
+\end{equation}
+where \(\mathbf s=(s_x,s_y,s_z)\) is the Bloch polarization vector and \(\boldsymbol{\sigma}=(\sigma_x,\sigma_y,\sigma_z)\) are the Pauli matrices:
+\begin{equation}
+    \sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+    \sigma_y=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\quad
+    \sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\end{equation}
+Thus,
+\begin{equation}
+    \rho(\mathbf s)=\frac12 
+    \begin{pmatrix}1+s_z&s_x-is_y\\
+        s_x+is_y&1-s_z\end{pmatrix}.
+\end{equation}
+The density matrix is Hermitian. Its eigenvalues are $\lambda_\pm=\frac{1\pm|\mathbf s|}{2}$,which require $|\mathbf s|\leq 1$.
+\begin{itemize}
+    \item Fully polarized (pure state): \( |\mathbf s|=1 \).
+    \item Partially polarized (mixed state): \( 0<|\mathbf s|<1 \).
+    \item Unpolarized: \( \mathbf s=0 \), giving $\rho=\frac12 I$.
+\end{itemize}
+The density matrix of the electron is
+\begin{equation}
+    \rho_e=\rho(\bm s_e),\qquad
+    \bm\sigma_T=(\sigma_x,\sigma_y).
+    \label{eq:sidis-spin-projector}
+\end{equation}
+$\bm s_e$ is the electron's polarization vector in the Breit frame.
+
+Resolve the incoming parton density into its spin average, helicity and transversity components.
+\begin{equation}
+    \begin{aligned}
+    {\cal F}_a(x,S;\mu)&=\frac{1}{2}\left[f_1^a(x;\mu)\,\mathbf 1+S_Lg_1^a(x;\mu)\,\sigma_z+h_1^a(x;\mu)\,\bm S_T\cdot\bm\sigma_T\right]\\
+    &=\frac{1}{2}\begin{pmatrix}
+                f_1^a+S_Lg_{1L}^a&h_1^a(S_{T,x}-iS_{T,y})\\[6pt]
+                h_1^a(S_{T,x}+iS_{T,y})&f_1^a-S_Lg_{1L}^a
+            \end{pmatrix}.
     \end{aligned}
     \label{eq:sidis-spin-pdf}
 \end{equation}
+\begin{itemize}
+    \item $f_1^a$: the unpolarized parton distribution,independent of the spin direction. 
+    \item $S_L g_{1L}^a$: the longitudinal helicity distribution: the correlation between the longitudinal polarization of the proton and the parton helicity. 
+    \[
+    S_L=\mathbf S_{\mathrm{rest}}\cdot\hat z_a.
+    \]
+    \item $h_1^a$: the transversity distribution,describing the correlation between the transverse polarization of the proton and the transverse spin of the parton. 
+    \[
+    \mathbf S_T=
+    \left(
+    \mathbf S_{\mathrm{rest}}\cdot\hat x_a,
+    \mathbf S_{\mathrm{rest}}\cdot\hat y_a
+    \right),
+    \]
+    where \(\mathbf S_{\mathrm{rest}}\) is the spin vector of the proton in its rest frame.
+\end{itemize}
+
+Calculate the number density of finding a parton $a$ with spin along $\pm \hat{\bm u}$ in a proton with spin $\mathbf S$:
 \begin{equation}
-    \begin{aligned}
-        {\cal D}_b(\xi,M_h,\phi_R;\mu)
-        &=D_1^b(\xi,M_h;\mu)\,\mathbf 1
-            +H_1^{\sphericalangle b}(\xi,M_h;\mu)\,\hat{\bm n}_R\cdot\bm\sigma,\\
-        {\cal N}_b(\bm s_b)
-        &\equiv\frac{\dd N_{h_1h_2/b(\bm s_b)}}{\dd\xi\,\dd M_h\,(\dd\phi_R/2\pi)}
-         =\operatorname{Tr}\!\left[\rho(\bm s_b){\cal D}_b\right]\\
-        &=D_1^b+H_1^{\sphericalangle b}
-                         (s_{b,y}\cos\phi_R-s_{b,x}\sin\phi_R),\\
-        \bigl(D_1^b,H_1^{\sphericalangle b}\bigr)
-        &=\frac{1}{2}\bigl({\cal N}_b(\hat{\bm n}_R)+{\cal N}_b(-\hat{\bm n}_R),\,
-                           {\cal N}_b(\hat{\bm n}_R)-{\cal N}_b(-\hat{\bm n}_R)\bigr).
-    \end{aligned}
-    \label{eq:sidis-spin-diff}
+    \frac{\dd N_{a(\pm\hat{\bm u})/p(S)}}{\dd x}=\operatorname{Tr}\!\left[\rho(\pm\hat{\bm u}){\cal F}_a\right]=\frac{f_1^a\pm S_Lg_1^a\,u_z\pm h_1^a\,\bm S_T\cdot\bm u_T}{2}.
 \end{equation}
 
-\subsection{Hard helicity interference}
 
+The fragmentation density matrix of the outgoing parton $b$: 
 \begin{equation}
-    \begin{aligned}
-        \widehat k&=\hat P_h/\xi,\qquad a,b\in\{q,\bar q\},\\
-        {\cal H}_{ba;\lambda\lambda'}^{rr';\eta\eta'}(xP,P_h/\xi)
-        &=\left[\frac{1}{N_c}\sum_{X,r_f,\mathrm{colors}}
-           \int\dd\Pi_X\,(2\pi)^4\delta^{(4)}(q+xP-\widehat k-P_X)\right.\\[-1pt]
-        &\qquad\left.{}\times M^{ba}_{r_f\lambda X;r\eta}
-                  \bigl(M^{ba}_{r_f\lambda' X;r'\eta'}\bigr)^*
-          \right]_{\mathrm{ren.,\,coll.\ sub.}},\\
-        {\cal H}_{ba;\lambda\lambda'}[\rho_e,{\cal F}_a]
-        &=\sum_{r,r',\eta,\eta'}(\rho_e)_{rr'}({\cal F}_a)_{\eta\eta'}\,
-                          {\cal H}_{ba;\lambda\lambda'}^{rr';\eta\eta'} .
-    \end{aligned}
-    \label{eq:sidis-hard-helicity-matrix}
+    \mathcal D_b(\xi,M_h,\phi_R;\mu)=D_1^b(\xi,M_h;\mu)\mathbf{1}+H_1^{\angle b}(\xi,M_h;\mu)\hat n_R\cdot\boldsymbol\sigma.
+\end{equation}
+\begin{itemize}
+    \item $D_1^b$ the unpolarized fragmentation function: parton $b$ $\rightarrow$ a two-hadron system without dependence on its spin.
+    \item $H_1^{\angle b}$ the interference fragmentation function (IFF): the correlation between the transverse spin of the
+    outgoing parton and the relative momentum direction of the two hadrons.
+\end{itemize}
+
+The number density of the two-hadron system produced by a parton with polarization $\mathbf s_b$ is
+\begin{equation}
+    \mathcal N_b(\mathbf s_b)=\frac{dN_{h_1h_2/b(\mathbf s_b)}}{d\xi\,dM_h\,(d\phi_R/2\pi)}
+    =\operatorname{Tr}\left[\rho(\mathbf s_b)\mathcal D_b\right].
+\end{equation}
+
+Using the spin density matrix
+\begin{equation}
+\rho(\mathbf s_b)=\frac{1}{2}\left(\mathbf{1}+\mathbf s_b\cdot\boldsymbol\sigma\right),
+\end{equation}
+and the Pauli matrix identities
+\begin{equation}
+\operatorname{Tr}[\rho(\mathbf s_b)]=1,
+\qquad
+\operatorname{Tr}
+[\rho(\mathbf s_b)\boldsymbol\sigma]
+=\mathbf s_b,
+\end{equation}
+we obtain
+\begin{equation}
+    {\cal N}_b(\bm s_b)=D_1^b+H_1^{\sphericalangle b}(s_{b,y}\cos\phi_R-s_{b,x}\sin\phi_R).
+\end{equation}
+
+
+For opposite parton spin directions along $\hat n_R$,
+\begin{equation}
+\mathcal N_b(+\hat n_R)=D_1^b+H_1^{\angle b},\quad
+\mathcal N_b(-\hat n_R)=D_1^b-H_1^{\angle b}.
+\end{equation}
+For fragmentation, the sum and difference of the pair densities for opposite spins along the pair normal give the two fragmentation functions.
+\begin{equation}
+D_1^b=\frac{1}{2}\left[\mathcal N_b(+\hat n_R)+\mathcal N_b(-\hat n_R)\right],
 \end{equation}
 \begin{equation}
-    \begin{aligned}
-        {\cal H}_{ba}&=\frac{{\cal H}_{ba,0}}{2}
-                        \bigl(\mathbf 1+\bm s_b^{\,{\cal H}}\cdot\bm\sigma\bigr),
-        \qquad {\cal H}_{ba,0}=\operatorname{Tr}{\cal H}_{ba},\\
-        {\cal H}_{ba,0}\bigl(s_{b,x}^{\,{\cal H}},s_{b,y}^{\,{\cal H}}\bigr)
-        &=\bigl(2\operatorname{Re}{\cal H}_{ba;+-},
-                -2\operatorname{Im}{\cal H}_{ba;+-}\bigr).
-    \end{aligned}
+H_1^{\angle b}=\frac{1}{2}\left[\mathcal N_b(+\hat n_R)-\mathcal N_b(-\hat n_R)\right].
+\end{equation}
+
+\subsection{Hard helicity density matrix}
+
+Consider the hard scattering process
+\[
+e(\ell)+a(xP)\longrightarrow e(\ell')+b(\widehat k)+X,
+\]
+where $a,b\in\{q,\bar q\}$ and
+\[
+\widehat k=\frac{\widehat P_h}{\xi}.
+\]
+
+Sum over the outgoing electron helicity and all unobserved final states and keep the two outgoing parton helicity indices open. The hard helicity density matrix is defined as
+\begin{equation}
+\begin{aligned}
+\mathcal H_{ba;\lambda\lambda'}^{rr';\eta\eta'}
+(xP,P_h/\xi)
+=
+\left[
+\frac{1}{N_c}
+\sum_{X,r_f,\mathrm{colors}}
+\int \mathrm d\Pi_X\,(2\pi)^4
+\delta^{(4)}(q+xP-\widehat k-P_X)
+\times
+M^{ba}_{r_f\lambda X;r\eta}
+\left(
+M^{ba}_{r_f\lambda'X;r'\eta'}
+\right)^*
+\right]_{\mathrm{ren.,\,coll.\ sub.}}.
+\end{aligned}
+\label{eq:sidis-hard-helicity-matrix}
+\end{equation}
+\begin{itemize}
+    \item $r$ and $r'$: the incoming electron helicities.
+    \item $\eta$ and $\eta'$: the incoming parton helicities.
+    \item $\lambda$ and $\lambda'$: the outgoing parton helicities.
+    \item $r_f$: the outgoing electron helicity.
+    \item the four-dimensional delta function enforces momentum conservation: $q+xP=\widehat k+P_X$.
+    \item $1/N_c$: the average over the initial parton colours.
+\end{itemize}
+The electron and incoming parton density matrices:
+\begin{equation}
+\begin{aligned}
+\mathcal H_{ba;\lambda\lambda'}
+[\rho_e,\mathcal F_a]
+=
+\sum_{r,r',\eta,\eta'}
+(\rho_e)_{rr'}
+(\mathcal F_a)_{\eta\eta'}
+\mathcal H_{ba;\lambda\lambda'}^{rr';\eta\eta'}.
+\end{aligned}
+\label{eq:sidis-hard-contraction}
+\end{equation}
+$2\times2$ Hermitian matrix can be decomposed using the Pauli matrices:
+\begin{equation}
+\mathcal H_{ba}=\frac{\mathcal H_{ba,0}}{2}\left(\mathbf 1+\mathbf s_b^{\,\mathcal H}\cdot\boldsymbol\sigma\right),\qquad
+\mathcal H_{ba,0}=\operatorname{Tr}\mathcal H_{ba}.
+\label{eq:sidis-hard-transverse-spin}
+\end{equation}
+
+\begin{equation}
+\mathcal H_{ba}
+=
+\frac{\mathcal H_{ba,0}}{2}
+\begin{pmatrix}
+1+s_{b,z}^{\,\mathcal H}
+&
+s_{b,x}^{\,\mathcal H}
+-is_{b,y}^{\,\mathcal H}
+\\
+s_{b,x}^{\,\mathcal H}
++is_{b,y}^{\,\mathcal H}
+&
+1-s_{b,z}^{\,\mathcal H}
+\end{pmatrix}.
+\end{equation}
+
+Comparing the matrix elements gives
+\begin{equation}
+\begin{aligned}
+\mathcal H_{ba,0}
+&=
+\mathcal H_{ba;++}+\mathcal H_{ba;--},\\
+\mathcal H_{ba,0}s_{b,z}^{\,\mathcal H}
+&=
+\mathcal H_{ba;++}-\mathcal H_{ba;--},\\
+\mathcal H_{ba,0}s_{b,x}^{\,\mathcal H}
+&=
+2\operatorname{Re}\mathcal H_{ba;+-},\\
+\mathcal H_{ba,0}s_{b,y}^{\,\mathcal H}
+&=
+-2\operatorname{Im}\mathcal H_{ba;+-}.
+\end{aligned}
+\label{eq:sidis-polarization-components}
+\end{equation}
+
+The transverse polarization is encoded in the
+off-diagonal matrix element $\mathcal H_{ba;+-}$:
+its real and imaginary parts determine the
+$x$ and $y$ components, respectively. 
+\begin{equation}
+    {\cal H}_{ba,0}\bigl(s_{b,x}^{\,{\cal H}},s_{b,y}^{\,{\cal H}}\bigr)=\bigl(2\operatorname{Re}{\cal H}_{ba;+-},-2\operatorname{Im}{\cal H}_{ba;+-}\bigr).
     \label{eq:sidis-hard-transverse-spin}
 \end{equation}
 
-\subsection{Spin-dependent factorization}
 
+\subsection{Spin-dependent factorization and Born reduction}
+The invariant phase space:
 \begin{equation}
-    \begin{aligned}
-        \dd\Gamma_{\rm inv}
-        &=\dd\Pi(\ell')\,\dd\Pi(\hat P_h)\,\dd M_h\,\frac{\dd\phi_R}{2\pi},\\
-        \frac{\dd\sigma^{(q,\bar q)}}{\dd\Gamma_{\rm inv}}
-        &\overset{\rm L.P.}{=}\frac{1}{2s}\sum_{a,b=q,\bar q}
-            \int_0^1\frac{\dd x}{x}\int_0^1\frac{\dd\xi}{\xi^2}
-          \operatorname{Tr}\!\left[{\cal H}_{ba}[\rho_e,{\cal F}_a]\,{\cal D}_b\right],\\
-        \operatorname{Tr}\!\left[{\cal H}_{ba}{\cal D}_b\right]
-        &=D_1^b\,{\cal H}_{ba,0}
-           -2H_1^{\sphericalangle b}\operatorname{Im}
-                              \!\left[e^{i\phi_R}{\cal H}_{ba;+-}\right].
-    \end{aligned}
+    \dd\Gamma_{\rm inv}=\dd\Pi(\ell')\,\dd\Pi(\hat P_h)\,\dd M_h\,\frac{\dd\phi_R}{2\pi}
+\end{equation}
+The spin-dependent factorization formula for dihadron SIDIS is
+\begin{equation}
+    \frac{\dd\sigma^{(q,\bar q)}}{\dd\Gamma_{\rm inv}}\overset{\rm L.P.}{=}\frac{1}{2s}\sum_{a,b=q,\bar q}\int_0^1\frac{\dd x}{x}\int_0^1\frac{\dd\xi}{\xi^2}\operatorname{Tr}\!\left[{\cal H}_{ba}[\rho_e,{\cal F}_a]\,{\cal D}_b\right].
     \label{eq:sidis-invariant-factorization}
 \end{equation}
+Using
+\begin{equation}
+\hat n_R\cdot\boldsymbol\sigma
+=
+-\sin\phi_R\,\sigma_x+\cos\phi_R\,\sigma_y
+=
+\begin{pmatrix}
+0&-ie^{-i\phi_R}\\
+ie^{i\phi_R}&0
+\end{pmatrix},
+\end{equation}
+the fragmentation matrix becomes
+\begin{equation}
+\mathcal D_b
+=
+\begin{pmatrix}
+D_1^b&-iH_1^{\angle b}e^{-i\phi_R}\\
+iH_1^{\angle b}e^{i\phi_R}&D_1^b
+\end{pmatrix}.
+\end{equation}
+
+Their matrix product is
+\begin{equation}
+\begin{aligned}
+\mathcal H_{ba}\mathcal D_b
+=
+\begin{pmatrix}
+D_1^b\mathcal H_{ba;++}
++iH_1^{\angle b}e^{i\phi_R}\mathcal H_{ba;+-}
+&
+D_1^b\mathcal H_{ba;+-}
+-iH_1^{\angle b}e^{-i\phi_R}\mathcal H_{ba;++}
+\\[6pt]
+D_1^b\mathcal H_{ba;-+}
++iH_1^{\angle b}e^{i\phi_R}\mathcal H_{ba;--}
+&
+D_1^b\mathcal H_{ba;--}
+-iH_1^{\angle b}e^{-i\phi_R}\mathcal H_{ba;-+}
+\end{pmatrix}.
+\end{aligned}
+\end{equation}
+
+\begin{equation}
+    \operatorname{Tr}\!\left[{\cal H}_{ba}{\cal D}_b\right]=D_1^b\,{\cal H}_{ba,0}
+           -2H_1^{\sphericalangle b}\operatorname{Im}\!\left[e^{i\phi_R}{\cal H}_{ba;+-}\right].
+\end{equation}
+
+\paragraph{consistency check} 
+The spin average and the full pair azimuth integral recover the unpolarized hard coefficient and fragmentation function.
+
 \begin{equation}
     \begin{aligned}
         {\cal H}_{ba,0}\left[\frac{\mathbf 1}{2},\frac{f_1^a\mathbf 1}{2}\right]
@@ -553,6 +904,9 @@ and
     \end{aligned}
     \label{eq:sidis-spin-unpolarized-limit}
 \end{equation}
+
+Apply the Born constraints of Sec.~2.5. Keep the lepton and pair azimuths differential for the beam spin measurement.
+
 \begin{equation}
     \begin{aligned}
         \left.{\cal H}_{ba}\right|_{\rm Born}
@@ -571,25 +925,183 @@ and
     \end{aligned}
     \label{eq:sidis-born-factorization}
 \end{equation}
+
+Define two amplitudes: the vector amplitude $M_{\gamma/Z}$ for the photon and $Z$ boson exchange, and the scalar and tensor contact amplitude $M_{4f}^{S,T}$ for the four-fermion operators.
+\begin{itemize}
+    \item vector interaction: keep the helicity of elctron and quark, $r_f=r$,$\lambda=\eta$.
+            \begin{equation}
+                (M_{\gamma/Z})^{aa}_{r_f\lambda;r\eta} \propto\delta_{r_f,r}\,\delta_{\lambda,\eta}
+            \end{equation}
+    \item scalar and tensor contact interaction: flip the helicity of electron and quark, $r_f=-r$,$\lambda=-\eta$.
+            \begin{equation}
+                (M_{4f}^{S,T})^{aa}_{r_f\lambda;r\eta} \propto\delta_{r_f,-r}\,\delta_{\lambda,-\eta} \quad(m_e=m_q=0)
+            \end{equation}
+\end{itemize}
+For a transversely polarized electron, the spin half-difference of the density matrices is
 \begin{equation}
-    \begin{aligned}
-        (M_{\gamma/Z})^{aa}_{r_f\lambda;r\eta}
-        &\propto\delta_{r_f,r}\,\delta_{\lambda,\eta},\qquad
-        (M_{4f}^{S,T})^{aa}_{r_f\lambda;r\eta}
-        \propto\delta_{r_f,-r}\,\delta_{\lambda,-\eta}
-        \qquad(m_e=m_q=0),\\
-        \rho_e^{\rm odd}
-        &=\frac{\rho(\bm s_{eT})-\rho(-\bm s_{eT})}{2}
-         =\frac{\bm s_{eT}\cdot\bm\sigma_T}{2},\qquad
-        {\cal F}_a^{U}=\frac{f_1^a\mathbf 1}{2},\\
-        \Delta {\cal H}^{a}_{\rm int}
-        &=\left.{\cal H}^{a}_{\rm Born}[\rho_e^{\rm odd},{\cal F}_a^{U}]
-                      \right|_{M_{\gamma/Z}(M_{4f}^{S,T})^*+
-                               M_{4f}^{S,T}(M_{\gamma/Z})^*},\qquad
-        (\Delta{\cal H}^{a}_{\rm int})_{\lambda\lambda}=0 .
-    \end{aligned}
-    \label{eq:sidis-beam-spin-interference}
+\begin{aligned}
+\rho_e^{\mathrm{odd}}
+&=
+\frac{
+\rho(\mathbf s_{eT})-\rho(-\mathbf s_{eT})
+}{2}\\
+&=
+\frac12
+\begin{pmatrix}
+0&s_{e,x}-is_{e,y}\\
+s_{e,x}+is_{e,y}&0
+\end{pmatrix}.
+\end{aligned}
+\label{eq:sidis-electron-spin-odd}
 \end{equation}
+\begin{equation}
+(\rho_e^{\mathrm{odd}})_{rr'}\neq0
+\quad\Longrightarrow\quad r'=-r.
+\end{equation}
+
+For an unpolarized incoming quark,
+\begin{equation}
+\mathcal F_a^U
+=
+\frac{f_1^a}{2}\mathbf 1
+=
+\frac{f_1^a}{2}
+\begin{pmatrix}
+1&0\\
+0&1
+\end{pmatrix},
+\qquad
+(\mathcal F_a^U)_{\eta\eta'}
+=
+\frac{f_1^a}{2}\delta_{\eta\eta'}.
+\end{equation}
+
+Consequently, the incoming quark helicities in the amplitude and its conjugate are equal:
+\[
+\eta'=\eta.
+\]
+
+The interference contribution to the outgoing quark helicity density matrix is
+\begin{equation}
+\begin{aligned}
+(\Delta\mathcal H_{\mathrm{int}}^a)_{\lambda\lambda'}
+={}&
+\sum_{r,r',\eta,\eta',r_f}
+(\rho_e^{\mathrm{odd}})_{rr'}
+(\mathcal F_a^U)_{\eta\eta'}
+\\
+&\times
+\left[
+(M_{\gamma/Z})^{aa}_{r_f\lambda;r\eta}
+\left(
+(M_{4f}^{S,T})^{aa}_{r_f\lambda';r'\eta'}
+\right)^*
+\right.
+\\
+&\qquad\left.
++
+(M_{4f}^{S,T})^{aa}_{r_f\lambda;r\eta}
+\left(
+(M_{\gamma/Z})^{aa}_{r_f\lambda';r'\eta'}
+\right)^*
+\right].
+\end{aligned}
+\label{eq:sidis-interference-expansion}
+\end{equation}
+
+Using the unpolarized quark density matrix,
+\begin{equation}
+\begin{aligned}
+(\Delta\mathcal H_{\mathrm{int}}^a)_{\lambda\lambda'}
+=
+\frac{f_1^a}{2}
+\sum_{r,r',\eta,r_f}
+(\rho_e^{\mathrm{odd}})_{rr'}
+\Big[
+&
+(M_{\gamma/Z})^{aa}_{r_f\lambda;r\eta}
+\left(
+(M_{4f}^{S,T})^{aa}_{r_f\lambda';r'\eta}
+\right)^*
+\\
++&
+(M_{4f}^{S,T})^{aa}_{r_f\lambda;r\eta}
+\left(
+(M_{\gamma/Z})^{aa}_{r_f\lambda';r'\eta}
+\right)^*
+\Big].
+\end{aligned}
+\end{equation}
+
+Consider the first interference term $M_{\gamma/Z}(M_{4f}^{S,T})^*$:
+\begin{equation}
+r_f=r,\quad \lambda=\eta,\quad r_f=-r',\qquad \lambda'=-\eta.
+\end{equation}
+Hence,
+\begin{equation}
+r'=-r,\qquad \lambda'=-\lambda.
+\end{equation}
+
+Consider the second interference term $M_{4f}^{S,T}(M_{\gamma/Z})^*$:
+\begin{equation}
+r_f=-r,\qquad \lambda=-\eta,\quad r_f=r',\qquad \lambda'=\eta.
+\end{equation}
+They lead to the same result:
+\begin{equation}
+r'=-r,\qquad \lambda'=-\lambda.
+\end{equation}
+
+Thus, both interference terms connect opposite
+initial electron helicities and opposite outgoing
+quark helicities. In particular,
+\begin{equation}
+(\Delta\mathcal H_{\mathrm{int}}^a)_{++}
+=
+(\Delta\mathcal H_{\mathrm{int}}^a)_{--}
+=0.
+\label{eq:sidis-interference-diagonal-zero}
+\end{equation}
+
+
+The only potentially nonzero elements are therefore
+the off-diagonal elements. 
+\begin{equation}
+\Delta\mathcal H_{\mathrm{int}}^a
+=
+\begin{pmatrix}
+0&(\Delta\mathcal H_{\mathrm{int}}^a)_{+-}\\
+(\Delta\mathcal H_{\mathrm{int}}^a)_{+-}^*&0
+\end{pmatrix}.
+\label{eq:sidis-interference-matrix}
+\end{equation}
+
+More explicitly, the $+-$ element is
+\begin{equation}
+\begin{aligned}
+(\Delta\mathcal H_{\mathrm{int}}^a)_{+-}
+={}&
+\frac{f_1^a}{2}
+\sum_{r=\pm1}
+(\rho_e^{\mathrm{odd}})_{r,-r}
+\Big[
+\\
+&\quad
+(M_{\gamma/Z})^{aa}_{r,+;r,+}
+\left(
+(M_{4f}^{S,T})^{aa}_{r,-;-r,+}
+\right)^*
+\\
+&\quad+
+(M_{4f}^{S,T})^{aa}_{-r,+;r,-}
+\left(
+(M_{\gamma/Z})^{aa}_{-r,-;-r,-}
+\right)^*
+\Big].
+\label{eq:sidis-interference-off-diagonal}
+\end{aligned}
+\end{equation}
+The interference is off-diagonal in the outgoing quark helicity, so only the angular fragmentation term contributes to the spin half-difference.
+
 \begin{equation}
     \begin{aligned}
         \dd\Delta_{TU}\sigma
@@ -601,5 +1113,349 @@ and
     \end{aligned}
     \label{eq:sidis-beam-spin-cross-section}
 \end{equation}
+
+\subsection{Explicit transverse beam-spin interference}
+Using the helicity order $(r_f,\lambda;r,\eta)$,
+\begin{equation}
+(\rho_e^{\mathrm{odd}})_{r,-r}
+=
+\frac{s_{ex}-ir s_{ey}}{2},
+\qquad
+(\mathcal F_a^U)_{\eta\eta'}
+=
+\frac{f_1^a(x_B)}{2}\delta_{\eta\eta'}.
+\end{equation}
+The interference contribution to the outgoing quark helicity matrix is 
+\begin{equation}
+\begin{aligned}
+(\Delta\mathcal H_{\rm int}^a)_{+-}
+={}&\frac{f_1^a(x_B)}{4}
+\sum_{r=\pm1}(s_{ex}-ir s_{ey})
+\Big[
+\\
+&\quad
+(M_{\gamma/Z})_{r,+;\,r,+}
+(M_{4f})_{r,-;\,-r,+}^{*}
+\\
+&\quad+
+(M_{4f})_{-r,+;\,r,-}
+(M_{\gamma/Z})_{-r,-;\,-r,-}^{*}
+\Big].
+\end{aligned}
+\label{eq:sidis-interference-off-diagonal}
+\end{equation}
+
+
+\paragraph{Vector amplitudes}
+
+Using
+\[
+Q_e=-1,\qquad
+g_Z=\frac{e}{s_Wc_W},
+\]
+and
+\[
+g_+^f=-Q_fs_W^2,\qquad
+g_-^f=T_3^f-Q_fs_W^2,
+\]
+$\theta_W$ is the weak mixing angle, $s_W=\sin\theta_W$, $c_W=\cos\theta_W$, and $T_3^f$ is the third component of weak isospin for fermion $f$.
+$g_+^f$ and $g_-^f$ are the right- and left-handed couplings of fermion $f$ to the $Z$ boson.
+
+Define the electroweak coupling factor
+\begin{equation}
+V_{r\eta}^a
+=
+\frac{e^2Q_a}{Q^2}
+-
+\frac{g_Z^2g_r^eg_\eta^a}{Q^2+M_Z^2}.
+\end{equation}
+elctroweak amplitudes= photon exchanhge + Z-boson exchange
+
+The vector amplitude becomes
+\begin{equation}
+(M_{\gamma/Z})_{r,\eta;\,r,\eta}
+=
+2\hat s
+\left[
+\delta_{r\eta}
++(1-y)\delta_{r,-\eta}
+\right]V_{r\eta}^a.
+\label{eq:sidis-vector-amplitude}
+\end{equation}
+\begin{itemize}
+    \item For opposite electron and quark helicities, $r=-\eta$, 
+        \begin{equation}
+            (M_{\gamma/Z})_{r,\eta;\,r,\eta}=2\hat s(1-y)V_{r\eta}^a.
+        \end{equation}
+    \item For equal electron and quark helicities, $r=\eta$, 
+        \begin{equation}
+            (M_{\gamma/Z})_{r,\eta;\,r,\eta}=2\hat s V_{r\eta}^a.
+        \end{equation}
+\end{itemize}
+
+\paragraph{Scalar and tensor contact amplitudes}
+
+In the Warsaw basis, with $\epsilon_{12}=+1$, the neutral up-quark operators carry $-C_{lequ}^{(1,3)}/\Lambda^2$, while the neutral down-quark operator carries $C_{ledq}/\Lambda^2$.
+
+Using $\sigma^{\mu\nu}=\frac{i}{2}[\gamma^\mu,\gamma^\nu]$, the tensor operator is
+\begin{equation}
+    \mathcal I_S=r\eta y.
+\end{equation}
+
+For the relevant opposite-helicity channel $r=-1,\eta=+1$,
+\begin{equation}
+    \mathcal I_S=-y.
+\end{equation}
+
+The tensor overlap for equal helicities is
+\begin{equation}
+    \mathcal I_T=8[-(1-y)]-4y=-4(2-y).
+\end{equation}
+
+\begin{itemize}
+    \item For the up-quark channel, the scalar and tensor contact amplitudes are
+        \begin{equation}
+            (M_{4f}^u)_{-,-;\,+,+}^{*}=(M_{4f}^u)_{+,+;\,-,-}=\frac{\hat s}{\Lambda^2}\left[-yC_{lequ}^{(1)*}+4(2-y)C_{lequ}^{(3)*}\right].
+            \label{eq:sidis-up-contact}
+        \end{equation}
+    \item For the down-quark channel, the scalar contact amplitudes are
+        \begin{equation}
+            (M_{4f}^d)_{+,-;\,-,+}^{*}=(M_{4f}^d)_{-,+;\,+,-}=-\frac{\hat s}{\Lambda^2}yC_{ledq}.
+        \label{eq:sidis-down-contact}
+        \end{equation}
+\end{itemize}
+
+Here, $C_{lequ}^{(1,3)}$ are the Wilson coefficients of the scalar and tensor four-fermion operators in the Warsaw basis. $C_{ledq}$ is the Wilson coefficient of the down-quark scalar four-fermion operator.
+
+\paragraph{Up-quark interference}
+
+For the up-quark channel, the nonzero contact amplitudes select $r=-1$. Hence,
+\begin{equation}
+(\Delta\mathcal H_{\rm int}^u)_{+-}
+={}
+\frac{f_1^u(x_B)}{4}
+(s_{ex}+is_{ey})
+\Big[
+(M_{\gamma/Z})_{-,+;\,-,+}
+(M_{4f}^u)_{-,-;\,+,+}^{*}
++
+(M_{4f}^u)_{+,+;\,-,-}
+(M_{\gamma/Z})_{+,-;\,+,-}^{*}
+\Big].
+\end{equation}
+
+The two vector amplitudes are
+\begin{equation}
+\begin{aligned}
+(M_{\gamma/Z})_{-,+;\,-,+}
+&=
+2\hat s(1-y)
+\left[
+\frac{e^2Q_u}{Q^2}
+-
+\frac{g_Z^2g_-^eg_+^u}{Q^2+M_Z^2}
+\right],\\
+(M_{\gamma/Z})_{+,-;\,+,-}^{*}
+&=
+2\hat s(1-y)
+\left[
+\frac{e^2Q_u}{Q^2}
+-
+\frac{g_Z^2g_+^eg_-^u}{Q^2+M_Z^2}
+\right].
+\end{aligned}
+\end{equation}
+
+Substituting the contact amplitudes gives
+\begin{equation}
+\begin{aligned}
+(\Delta\mathcal H_{\rm int}^u)_{+-}
+={}&
+\frac{f_1^u(x_B)}{4}
+(s_{ex}+is_{ey})
+\frac{2\hat s^2(1-y)}{\Lambda^2}
+\times
+\left[
+\frac{2e^2Q_u}{Q^2}
+-
+\frac{g_Z^2
+(g_-^eg_+^u+g_+^eg_-^u)}
+{Q^2+M_Z^2}
+\right]
+\times
+\left[
+-yC_{lequ}^{(1)*}
++4(2-y)C_{lequ}^{(3)*}
+\right].\\
+={}&
+\frac{f_1^u(x_B)\hat s^2}{2\Lambda^2}
+(s_{ex}+is_{ey})(1-y)
+\times
+\left[
+\frac{2e^2Q_u}{Q^2}
+-
+\frac{g_Z^2
+(g_-^eg_+^u+g_+^eg_-^u)}
+{Q^2+M_Z^2}
+\right]
+\times
+\left[
+-yC_{lequ}^{(1)*}
++4(2-y)C_{lequ}^{(3)*}
+\right].
+\end{aligned}
+\end{equation}
+
+
+\paragraph{Down-quark interference}
+
+For the down-quark channel, the nonzero contact
+amplitudes select $r=+1$. Thus,
+\begin{equation}
+(\Delta\mathcal H_{\rm int}^d)_{+-}
+={}
+\frac{f_1^d(x_B)}{4}
+(s_{ex}-is_{ey})
+\Big[
+(M_{\gamma/Z})_{+,+;\,+,+}
+(M_{4f}^d)_{+,-;\,-,+}^{*}
++
+(M_{4f}^d)_{-,+;\,+,-}
+(M_{\gamma/Z})_{-,-;\,-,-}^{*}
+\Big].
+\end{equation}
+
+The two vector amplitudes are
+\begin{equation}
+\begin{aligned}
+(M_{\gamma/Z})_{+,+;\,+,+}
+&=
+2\hat s
+\left[
+\frac{e^2Q_d}{Q^2}
+-
+\frac{g_Z^2g_+^eg_+^d}{Q^2+M_Z^2}
+\right],\\
+(M_{\gamma/Z})_{-,-;\,-,-}^{*}
+&=
+2\hat s
+\left[
+\frac{e^2Q_d}{Q^2}
+-
+\frac{g_Z^2g_-^eg_-^d}{Q^2+M_Z^2}
+\right].
+\end{aligned}
+\end{equation}
+
+Using the down-quark contact amplitudes,
+\begin{equation}
+\begin{aligned}
+(\Delta\mathcal H_{\rm int}^d)_{+-}
+={}&
+-\frac{f_1^d(x_B)}{4}
+(s_{ex}-is_{ey})
+\frac{2\hat s^2y}{\Lambda^2}
+\times
+\left[
+\frac{2e^2Q_d}{Q^2}
+-
+\frac{g_Z^2
+(g_+^eg_+^d+g_-^eg_-^d)}
+{Q^2+M_Z^2}
+\right]C_{ledq}.\\
+={}&
+-\frac{f_1^d(x_B)\hat s^2}{2\Lambda^2}
+(s_{ex}-is_{ey})y
+\times
+\left[
+\frac{2e^2Q_d}{Q^2}
+-
+\frac{g_Z^2
+(g_+^eg_+^d+g_-^eg_-^d)}
+{Q^2+M_Z^2}
+\right]C_{ledq}.
+\end{aligned}
+\end{equation}
+
+\paragraph{Beam-spin-dependent cross section}
+
+Write the transverse electron polarization as
+\begin{equation}
+    s_{ex}\pm is_{ey}=|\bm s_{eT}|e^{\pm i\phi_e}.
+\end{equation}
+\begin{itemize}
+    \item For the up-quark contribution, 
+        \begin{equation}
+            e^{i \phi_R}(s_{ex}+is_{ey})=|\bm{s_{eT}}|e^{i(\phi_R+\phi_e)}
+        \end{equation}
+    \item For the down-quark contribution, 
+        \begin{equation}
+            e^{i \phi_R}(s_{ex}-is_{ey})=|\bm{s_{eT}}|e^{i(\phi_R-\phi_e)}
+        \end{equation}
+\end{itemize}
+
+
+Using $\hat s=\frac{Q^2}{y}$, the common prefactor becomes
+\begin{equation}
+-\frac{y}{8\pi Q^2}
+\frac{\hat s^2|\bm s_{eT}|}{2\Lambda^2}=
+-\frac{y}{16\pi Q^2\Lambda^2}
+\frac{Q^4}{y^2}|\bm s_{eT}|=
+-\frac{Q^2|\bm s_{eT}|}{16\pi y\Lambda^2}.
+\end{equation}
+
+Substituting the up- and down-quark interference
+terms gives
+\begin{equation}
+\begin{aligned}
+\left.
+\frac{\dd\Delta_{TU}\sigma}{\dd\Gamma}
+\right|_{u,d}^{\rm Born,int}
+={}&
+-\frac{Q^2|\bm s_{eT}|}
+{16\pi y\Lambda^2}
+\Bigg\{f_1^u(x_B)
+H_1^{\angle u}(z_h,M_h;\mu)
+(1-y)
+\times
+\left[
+\frac{2e^2Q_u}{Q^2}
+-
+\frac{g_Z^2
+(g_-^eg_+^u+g_+^eg_-^u)}
+{Q^2+M_Z^2}
+\right]\\
+&\times
+\operatorname{Im}
+\left[
+e^{i(\phi_R+\phi_e)}
+\left(
+-yC_{lequ}^{(1)*}
++4(2-y)C_{lequ}^{(3)*}
+\right)
+\right]
+\\[4pt]
+&-
+f_1^d(x_B)
+H_1^{\angle d}(z_h,M_h;\mu)
+y \times
+\left[
+\frac{2e^2Q_d}{Q^2}
+-
+\frac{g_Z^2
+(g_+^eg_+^d+g_-^eg_-^d)}
+{Q^2+M_Z^2}
+\right]
+\\
+&\times
+\operatorname{Im}
+\left[
+e^{i(\phi_R-\phi_e)}C_{ledq}
+\right]
+\Bigg\}.
+\end{aligned}
+\label{eq:sidis-explicit-beam-spin-cross-section}
+\end{equation}
+
 
 \end{document}
